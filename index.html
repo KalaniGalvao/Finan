@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#181816">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Finan">
+<title>Finan</title>
+<link rel="manifest" href="manifest.json">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="logo"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#fff" stroke-width="2"/><path d="M10 16h12M16 10v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+  <span class="splash-title">Finan</span>
+  <span class="splash-sub">Smart budget tracking</span>
+</div>
+
+<!-- DETROIT LOADER -->
+<div id="loader">
+  <div class="det-ring">
+    <svg viewBox="0 0 72 72" fill="none">
+      <circle class="det-track" cx="36" cy="36" r="30"/>
+      <circle class="det-arc" cx="36" cy="36" r="30" stroke-dasharray="60 130" transform="rotate(-90 36 36)"/>
+    </svg>
+    <div class="det-dot"><span></span></div>
+  </div>
+  <span class="loader-lbl">Creating Finance…</span>
+</div>
+
+<!-- HOME -->
+<section id="home" class="hide">
+
+  <!-- Home topbar: logo + controls -->
+  <div class="home-topbar">
+    <div class="home-logo">
+      <div class="logo-sm">
+        <svg viewBox="0 0 32 32" fill="none">
+          <circle cx="16" cy="16" r="13" stroke="#fff" stroke-width="2"/>
+          <path d="M10 16h12M16 10v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="home-brand">Finan</span>
+    </div>
+    <div class="home-controls">
+      <button class="lang-toggle" id="lang-toggle" title="Toggle language">
+        <span class="lang-icon" id="lang-icon">🇧🇷</span>
+        <span class="lang-label" id="lang-label">PT</span>
+      </button>
+      <button class="theme-toggle" id="home-theme-toggle" title="Toggle dark mode">
+        <span class="theme-toggle-icon" id="home-theme-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Title -->
+  <div class="home-title-row">
+    <h1 class="home-title" id="home-title">My Finances</h1>
+  </div>
+
+  <!-- 3D Liquid Glass Carousel -->
+  <div class="carousel-viewport" id="carousel-viewport">
+    <div class="carousel-track" id="carousel-track"></div>
+    <!-- Dot indicators -->
+    <div class="carousel-dots" id="carousel-dots"></div>
+  </div>
+
+</section>
+
+<!-- CREATION -->
+<section id="view-create" class="hide">
+  <div class="back-row">
+    <button class="btn-icon" id="btn-create-back">
+      <svg viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="create-head"><h1>New Finance</h1><p>Set up your budget and goals</p></div>
+  <div class="card">
+    <div class="card-row"><span class="fl" data-en="Finance Name" data-pt="Nome da Finança">Finance Name</span><input class="fi" type="text" id="fin-name" placeholder="e.g. April 2026" maxlength="32"></div>
+    <div class="card-row"><span class="fl" data-en="Total Budget" data-pt="Orçamento Total">Total Budget</span><div class="brow"><span class="cur">R$</span><input class="fi" type="number" id="fin-budget" placeholder="0.00" min="0" step="0.01"></div></div>
+    <div class="card-row">
+      <span class="fl" data-en="Income Source" data-pt="Fonte de Renda">Income Source</span>
+      <div class="chips" id="src-chips">
+        <button class="chip" data-val="Work" data-pt="Trabalho">💼 Work</button>
+        <button class="chip" data-val="Freelance">🛠 Freelance</button>
+        <button class="chip" data-val="Web Sales" data-pt="Vendas Online">🌐 Web Sales</button>
+        <button class="chip" data-val="Investments" data-pt="Investimentos">📈 Investments</button>
+        <button class="chip" id="chip-add">+ Add</button>
+      </div>
+    </div>
+    <!-- Spending presets -->
+    <div class="card-row" id="preset-row">
+      <span class="fl" data-en="Quick Spendings (optional)" data-pt="Gastos Rápidos (opcional)">Quick Spendings (optional)</span>
+      <div class="preset-chips" id="preset-chips">
+        <button class="preset-chip" data-name="Transport" data-pt="Transporte" data-color="#3b82f6">🚌 Transport</button>
+        <button class="preset-chip" data-name="Food" data-pt="Alimentação" data-color="#22c55e">🍔 Food</button>
+        <button class="preset-chip" data-name="Misc" data-pt="Diversos" data-color="#f97316">📦 Misc</button>
+      </div>
+      <span class="preset-hint" data-en="Selected presets will be added as spendings when created" data-pt="Os presets selecionados serão adicionados como gastos">Selected presets will be added as spendings when created</span>
+    </div>
+    <div class="card-row"><span class="fl" data-en="Your Goal" data-pt="Seu Objetivo">Your Goal</span><textarea class="fi" id="fin-goal" rows="3" placeholder="e.g. Save 20% and cut Uber costs…" style="resize:none"></textarea></div>
+    <div class="card-row" style="border:none"><button class="btn-primary" id="btn-start" data-en="Create Finance →" data-pt="Criar Finança →">Create Finance →</button></div>
+  </div>
+</section>
+
+<!-- DASHBOARD -->
+<section id="dash" class="hide">
+  <div class="topbar">
+    <div class="tb-left">
+      <div class="logo-sm"><svg viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="13" stroke="#fff" stroke-width="2"/><path d="M10 16h12M16 10v12" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>
+      <div><div class="tb-name" id="dash-name"></div><div class="tb-meta" id="dash-meta"></div></div>
+    </div>
+    <div class="tb-right">
+      <span class="tb-src" id="dash-src"></span>
+      <button class="btn-back2" id="btn-dash-back">
+        <svg viewBox="0 0 14 14" fill="none"><path d="M9 2L4 7l5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back
+      </button>
+      <button class="theme-toggle" id="theme-toggle" title="Toggle dark mode">
+        <span class="theme-toggle-icon">🌙</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="hero-row">
+      <div class="dw">
+        <svg width="128" height="128" viewBox="0 0 128 128">
+          <circle cx="64" cy="64" r="52" fill="none" stroke="var(--donut-bg)" stroke-width="15"/>
+          <g id="main-arcs"></g>
+        </svg>
+        <div class="dc"><span class="dpct" id="dpct">0%</span><span class="dlbl">remaining</span></div>
+      </div>
+      <div class="ai-card">
+        <div class="ai-head"><span class="ai-dot"></span>AI Overview</div>
+        <div class="ai-body" id="ai-body"><div class="ai-dots"><span></span><span></span><span></span></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="block log-block">
+    <div class="log-top">
+      <span class="blabel">Log expense</span>
+      <span class="log-clock" id="log-clock">00:00:00</span>
+    </div>
+    <div class="log-row">
+      <input class="log-in" id="log-in" type="text" placeholder="-40 Uber  or  -40 Uber X rides">
+      <button class="btn-log" id="btn-log">Log</button>
+    </div>
+    <span class="log-hint">"-40 Uber" to deduct · "+40 Uber" to reimburse · add sub name after spending name</span>
+    <div class="fb" id="fb"></div>
+  </div>
+
+  <div class="block sp-block">
+    <div class="sp-head">
+      <div style="display:flex;align-items:baseline;gap:8px">
+        <span class="sp-title">Spendings</span>
+        <span class="sp-alloc-total" id="sp-alloc-total"></span>
+      </div>
+      <button class="btn-plus" id="btn-add-sp">+</button>
+    </div>
+    <div id="sp-list"></div>
+  </div>
+
+  <div class="block">
+    <div class="cg-row">
+      <div>
+        <div class="cal-nav">
+          <button class="cbn" id="cal-prev">‹</button>
+          <span class="cal-mo" id="cal-mo"></span>
+          <button class="cbn" id="cal-next">›</button>
+        </div>
+        <div class="cal-grid" id="cal-grid"></div>
+      </div>
+      <div>
+        <div class="gr-top"><span class="gr-title">Spending</span><span class="gr-lbl" id="gr-lbl">This month</span></div>
+        <div class="gr-bars" id="gr-bars"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODAL: SPENDING -->
+<div class="ov hide" id="m-sp">
+  <div class="modal">
+    <div class="mh"><span class="mt" id="m-sp-title">New Spending</span><button class="mc" id="m-sp-close">×</button></div>
+    <div class="mdn-row">
+      <div class="mdn-wrap">
+        <svg width="58" height="58" viewBox="0 0 58 58">
+          <circle cx="29" cy="29" r="23" fill="none" stroke="var(--donut-bg)" stroke-width="8"/>
+          <g id="modal-arcs"></g>
+        </svg>
+        <div class="mdn-c"><span class="mdn-pct" id="m-dpct">0%</span><span class="mdn-lbl">used</span></div>
+      </div>
+      <div class="mdn-info"><span class="mdn-sub">Remaining budget</span><span class="mdn-val" id="m-rem">R$ 0</span></div>
+    </div>
+    <div id="m-sp-balance-row" style="display:none;align-items:center;justify-content:space-between;padding:11px 18px;border-bottom:1px solid var(--border);background:#f9f8f5;font-size:11px;gap:4px">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+        <span style="color:var(--muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase">Budget</span>
+        <span id="m-sp-bal-alloc" style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--text)">—</span>
+      </div>
+      <div style="color:var(--border);font-size:16px">·</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+        <span style="color:var(--muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase">Spent</span>
+        <span id="m-sp-bal-spent" style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:#dc2626">—</span>
+      </div>
+      <div style="color:var(--border);font-size:16px">·</div>
+      <div style="display:flex;flex-direction:column;align-items:center;gap:1px">
+        <span style="color:var(--muted);font-weight:500;letter-spacing:.04em;text-transform:uppercase">Left</span>
+        <span id="m-sp-bal-remain" style="font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:#15803d">—</span>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="mf"><span class="fl">Name</span><input class="mi" type="text" id="m-name" placeholder="e.g. Uber" maxlength="24"></div>
+      <div class="mf"><span class="fl">Allocated (R$)</span><input class="mi" type="number" id="m-alloc" placeholder="0.00" min="0" step="0.01"></div>
+      <div class="mf" id="m-reimburse-row" style="border:none;display:none">
+        <span class="fl" style="color:#15803d">Reimburse (add back R$)</span>
+        <input class="mi" type="number" id="m-reimburse" placeholder="0.00 — adds back to spent" min="0" step="0.01" style="border-color:#86efac">
+      </div>
+      <div class="mf"><span class="fl">Priority</span><input class="mi" type="number" id="m-pri" placeholder="1 = most important" min="1" max="99"></div>
+      <div class="mf" style="border:none"><span class="fl">Color</span><div class="crow" id="m-colors"></div></div>
+    </div>
+    <div class="ma"><button class="btn-can" id="m-sp-cancel">Cancel</button><button class="btn-cre" id="m-sp-create">Create</button></div>
+  </div>
+</div>
+
+<!-- MODAL: SUB -->
+<div class="ov hide" id="m-sub">
+  <div class="modal">
+    <div class="mh"><span class="mt" id="m-sub-title">Add Sub-Expense</span><button class="mc" id="m-sub-close">×</button></div>
+    <div class="mdn-row" id="m-sub-banner">
+      <div class="mdn-info" style="flex:1">
+        <span class="mdn-sub">Spending budget</span>
+        <span class="mdn-val" id="m-sub-budget">R$ 0</span>
+      </div>
+      <div class="mdn-info" style="text-align:right">
+        <span class="mdn-sub">Already in subs</span>
+        <span class="mdn-val" id="m-sub-used" style="color:var(--muted)">R$ 0</span>
+      </div>
+    </div>
+    <div class="mbody">
+      <div class="mf"><span class="fl">Name</span><input class="mi" type="text" id="ms-name" placeholder="e.g. UberX rides" maxlength="24"></div>
+      <div class="mf" style="border:none"><span class="fl">Allocated Amount (R$)</span><input class="mi" type="number" id="ms-amt" placeholder="0.00" min="0" step="0.01"></div>
+    </div>
+    <div class="ma"><button class="btn-can" id="m-sub-cancel">Cancel</button><button class="btn-cre" id="m-sub-create" style="background:#15803d">Add</button></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
